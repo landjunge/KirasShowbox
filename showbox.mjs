@@ -13,6 +13,9 @@ const MESSAGES = {
   de: {
     left: "Showbox links", right: "Showbox rechts", next: "Nächste Kampagne",
     previous: "Vorherige Kampagne", play: "Abspielen", stop: "Stoppen",
+    readTips: "Ersten Tipp lesen", nextTip: "Nächster Tipp", previousTip: "Vorheriger Tipp",
+    backToCover: "Zurück zum Cover", playCover: "Cover abspielen", cover: "Cover",
+    tipProgress: (index, count) => `Tipp ${index} von ${count}`,
     mute: "Ton ausschalten", unmute: "Ton einschalten",
     loading: "Kampagne wird geladen.", unavailable: "Keine Kampagne verfügbar.",
     stale: "Letzte gültige Kampagne. Aktualisierung derzeit nicht verfügbar.",
@@ -20,6 +23,9 @@ const MESSAGES = {
   en: {
     left: "Left showbox", right: "Right showbox", next: "Next campaign",
     previous: "Previous campaign", play: "Play", stop: "Stop",
+    readTips: "Read the first tip", nextTip: "Next tip", previousTip: "Previous tip",
+    backToCover: "Back to the cover", playCover: "Play the cover", cover: "Cover",
+    tipProgress: (index, count) => `Tip ${index} of ${count}`,
     mute: "Mute", unmute: "Unmute",
     loading: "Loading campaign.", unavailable: "No campaign is available.",
     stale: "Showing the last valid campaign. Updates are currently unavailable.",
@@ -40,6 +46,14 @@ function isRecord(value) {
 
 function integer(value, minimum, maximum) {
   return Number.isSafeInteger(value) && value >= minimum && value <= maximum;
+}
+
+function validTips(tips) {
+  const plainText = (value, limit) => typeof value === "string" && value.trim() !== ""
+    && Array.from(value).length <= limit;
+  return Array.isArray(tips) && tips.length >= 1 && tips.length <= 8 && Array.from(tips).every(tip =>
+    isRecord(tip) && Object.keys(tip).length === 2 && Object.hasOwn(tip, "titel") && Object.hasOwn(tip, "text")
+    && plainText(tip.titel, 72) && plainText(tip.text, 240));
 }
 
 export function validatePointer(value, app, seite) {
@@ -79,6 +93,9 @@ export function validateProject(value, pointer) {
     "Showbox project identity mismatch");
   requireValue(value.format === 1 && integer(value.dauer_ms, 1, MAX_DURATION_MS), "Unsupported project format or duration");
   requireValue(value.wiederholen === undefined || typeof value.wiederholen === "boolean", "Invalid loop setting");
+  if (Object.hasOwn(value, "tipps")) {
+    requireValue(value.app === "kirabridge" && validTips(value.tipps), "Invalid KiraBridge Showbox tips");
+  }
   requireValue(isRecord(value.medien) && Array.isArray(value.ebenen) && value.ebenen.length === 3
     && value.ebenen.some(layer => layer !== null), "Expected three Showbox layers");
   const layers = value.ebenen.map(layer => layerMetadata(layer, value.medien, value.dauer_ms));
@@ -502,6 +519,25 @@ function makeButton(document, kind) {
   return button;
 }
 
+function makeTipReader(document) {
+  const panel = document.createElement("section");
+  panel.className = "showbox-tip";
+  panel.tabIndex = 0;
+  panel.hidden = true;
+  const title = document.createElement("h3");
+  title.className = "showbox-tip-title";
+  const text = document.createElement("p");
+  text.className = "showbox-tip-text";
+  const progress = document.createElement("p");
+  progress.className = "showbox-tip-progress";
+  progress.setAttribute("aria-hidden", "true");
+  panel.append(title, text, progress);
+  const announcement = document.createElement("p");
+  announcement.className = "showbox-tip-announcement";
+  announcement.setAttribute("role", "status");
+  return { panel, title, text, progress, announcement };
+}
+
 function availableCampaigns(state) {
   const campaigns = [state.active, ...Object.values(state.imported ?? {}), state.previous].filter(Boolean);
   return [...new Map(campaigns.reverse().map(campaign => [campaign.pointer.kampagne, campaign])).values()].reverse();
@@ -538,6 +574,7 @@ export function mountShowbox(host, {
   const stage = document.createElement("div");
   const toolbar = document.createElement("div");
   const status = document.createElement("p");
+  const reader = app === "kirabridge" ? makeTipReader(document) : null;
   const buttons = Object.fromEntries(["next", "previous", "play", "sound"]
     .map(kind => [kind, makeButton(document, kind)]));
 
@@ -550,6 +587,10 @@ export function mountShowbox(host, {
   status.className = "showbox-status";
   status.setAttribute("role", "status");
   root.append(stage, toolbar, status);
+  if (reader) {
+    stage.append(reader.panel);
+    root.append(reader.announcement);
+  }
   host.append(root);
 
   let words = MESSAGES.de;
@@ -558,6 +599,8 @@ export function mountShowbox(host, {
   let statusError;
   let active;
   let presentation;
+  let tips = [];
+  let tipIndex = -1;
   let playing = !motion.matches;
   let muted = true;
   let visible = true;
@@ -588,22 +631,52 @@ export function mountShowbox(host, {
   }
 
   function controls() {
-    label(buttons.next, words.next);
-    label(buttons.previous, words.previous);
-    label(buttons.play, playing ? words.stop : words.play);
+    const reading = tipIndex >= 0;
+    const nextIsTip = tipIndex + 1 < tips.length;
+    const otherCampaign = availableCampaigns(state).length > 1;
+    const nextLabel = reading ? words.nextTip : words.readTips;
+    const previousLabel = tipIndex === 0 ? words.backToCover : words.previousTip;
+    label(buttons.next, nextIsTip || (reading && !otherCampaign) ? nextLabel : words.next);
+    label(buttons.previous, reading ? previousLabel : words.previous);
+    label(buttons.play, reading ? words.playCover : playing ? words.stop : words.play);
     label(buttons.sound, muted ? words.unmute : words.mute);
-    buttons.play.dataset.active = String(playing);
+    buttons.play.dataset.active = String(playing && !reading);
     buttons.sound.dataset.active = String(!muted);
     buttons.play.disabled = !active;
     buttons.sound.disabled = !presentation?.layers.some(layer => layer.video);
-    const navigationDisabled = availableCampaigns(state).length < 2;
-    buttons.next.disabled = navigationDisabled;
-    buttons.previous.disabled = navigationDisabled;
+    for (const [button, allowed] of [[buttons.next, nextIsTip || otherCampaign], [buttons.previous, reading || otherCampaign]]) {
+      button.disabled = !tips.length && !allowed;
+      // Keep boundary controls focusable while reading.
+      if (tips.length && !allowed) button.setAttribute("aria-disabled", "true");
+      else button.removeAttribute("aria-disabled");
+    }
+  }
+
+  function renderTip(resetScroll = false) {
+    if (!reader) return;
+    const tip = tips[tipIndex];
+    stage.classList.toggle("showbox-stage-reading", Boolean(tip));
+    if (!tip) {
+      if (document.activeElement === reader.panel) buttons.play.focus({ preventScroll: true });
+      reader.panel.hidden = true;
+      reader.announcement.textContent = resetScroll ? words.cover : "";
+      return;
+    }
+    const progress = words.tipProgress(tipIndex + 1, tips.length);
+    reader.title.textContent = tip.titel;
+    reader.text.textContent = tip.text;
+    reader.progress.textContent = progress;
+    reader.panel.setAttribute("aria-label", progress);
+    reader.panel.hidden = false;
+    if (resetScroll) reader.panel.scrollTop = 0;
+    const announcement = `${progress}. ${tip.titel}`;
+    if (reader.announcement.textContent !== announcement) reader.announcement.textContent = announcement;
   }
 
   function setLocale(next) {
     words = String(next).toLowerCase().startsWith("en") ? MESSAGES.en : MESSAGES.de;
     root.setAttribute("aria-label", seite === "links" ? words.left : words.right);
+    renderTip();
     controls();
     showStatus(statusName, statusError);
   }
@@ -642,7 +715,7 @@ export function mountShowbox(host, {
 
   function animate(now) {
     frame = undefined;
-    if (!active || !playing || !visible || document.hidden) return;
+    if (!active || !playing || tipIndex >= 0 || !visible || document.hidden) return;
     started ??= now;
     const duration = active.project.dauer_ms;
     const elapsed = now - started;
@@ -660,16 +733,23 @@ export function mountShowbox(host, {
   function resetPlayback() {
     stopFrame();
     paint(0, false);
-    if (active && playing && visible && !document.hidden) {
+    if (active && playing && tipIndex < 0 && visible && !document.hidden) {
       frame = window.requestAnimationFrame(animate);
     }
   }
 
   function commitPresentation(campaign, prepared) {
     const former = presentation;
+    const formerTip = tipIndex;
+    const sameCampaign = active?.pointer.kampagne === campaign.pointer.kampagne;
     active = campaign;
     presentation = prepared;
-    stage.replaceChildren(...prepared.layers.map(layer => layer.element));
+    // Older players could cache optional fields they did not understand.
+    tips = reader && campaign.project.app === app && validTips(campaign.project.tipps) ? campaign.project.tipps : [];
+    tipIndex = sameCampaign ? Math.min(tipIndex, tips.length - 1) : -1;
+    for (const layer of former?.layers ?? []) layer.element.remove();
+    stage.prepend(...prepared.layers.map(layer => layer.element));
+    renderTip(formerTip !== tipIndex);
     root.dataset.showboxVersion = campaign.pointer.version;
     root.dataset.showboxPublication = String(campaign.pointer.veroeffentlichung ?? "");
     root.dataset.showboxCampaign = campaign.pointer.kampagne;
@@ -764,6 +844,14 @@ export function mountShowbox(host, {
   }
 
   function move(amount) {
+    const targetTip = tipIndex + amount;
+    if (tips.length && targetTip >= -1 && targetTip < tips.length) {
+      tipIndex = targetTip;
+      renderTip(true);
+      resetPlayback();
+      controls();
+      return;
+    }
     const campaigns = availableCampaigns(state);
     const index = campaigns.findIndex(campaign => campaign.pointer.kampagne === active?.pointer.kampagne);
     if (campaigns.length < 2 || index < 0) return;
@@ -775,7 +863,13 @@ export function mountShowbox(host, {
   buttons.next.addEventListener("click", () => move(1));
   buttons.previous.addEventListener("click", () => move(-1));
   buttons.play.addEventListener("click", () => {
-    playing = !playing;
+    if (tipIndex >= 0) {
+      tipIndex = -1;
+      playing = true;
+      renderTip(true);
+    } else {
+      playing = !playing;
+    }
     resetPlayback();
     controls();
   });

@@ -41,6 +41,73 @@
   text-shadow: 0 1px 3px black, 0 0 6px black;
 }
 
+.showbox-stage-reading {
+  position: relative;
+}
+
+.showbox-stage-reading > .showbox-layer {
+  visibility: hidden;
+}
+
+.showbox-tip {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  padding: 14px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--showbox-tip-color, #f3f6fb);
+  background: var(--showbox-tip-background, #172235);
+  overflow-wrap: anywhere;
+}
+
+.showbox-tip[hidden] {
+  display: none;
+}
+
+.showbox-tip:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+.showbox-tip-title,
+.showbox-tip-text {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.showbox-tip-title {
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.showbox-tip-text {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.showbox-tip-progress {
+  margin: auto 0 0;
+  color: var(--showbox-tip-muted, #b8c5dc);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.showbox-tip-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .showbox-toolbar {
   display: flex;
   justify-content: flex-end;
@@ -63,7 +130,7 @@
   cursor: pointer;
 }
 
-.showbox-button:not(:disabled):hover,
+.showbox-button:not(:disabled, [aria-disabled="true"]):hover,
 .showbox-button:focus-visible {
   border-color: currentColor;
 }
@@ -73,7 +140,8 @@
   outline-offset: -2px;
 }
 
-.showbox-button:disabled {
+.showbox-button:disabled,
+.showbox-button[aria-disabled="true"] {
   opacity: 0.4;
   cursor: default;
 }
