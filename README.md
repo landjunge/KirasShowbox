@@ -21,7 +21,9 @@ python3 -m http.server 8000 --bind 127.0.0.1
 - [Showbox-Market](http://127.0.0.1:8000/) mit Vorschau und Kampagnen-Download.
 - [Lokales Beispiel](http://127.0.0.1:8000/embed.html?slot=kirabridge-links&source=example)
   mit Projekt und Medien aus `example/`.
-- [ZIP-Import](http://127.0.0.1:8000/preview.html?source=zip) zum Abspielen eines Kampagnenpakets für KiraBridge links.
+- [ZIP-Import](http://127.0.0.1:8000/preview.html?source=zip) zum Abspielen eines Kampagnenpakets.
+  Wähle die App und Seite des Pakets im Feld „Kanal“. Die Vorschau spielt
+  die geprüften Originaldateien direkt aus dem ZIP ab.
 - [Zielgrößen-Renderer](http://127.0.0.1:8000/target.html) mit lokalem Beispiel und HTML-Export.
 
 ## Das Paket auf den eigenen Webserver legen

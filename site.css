@@ -30,6 +30,24 @@ h1 {
 
 output { display: block; color: var(--muted); font-size: .9rem; }
 
+.preview-channel {
+  display: grid;
+  gap: .3rem;
+  justify-items: start;
+  margin-bottom: 1rem;
+}
+
+.preview-channel select {
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: .35rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
 .preview-actions {
   display: grid;
   gap: .75rem;
