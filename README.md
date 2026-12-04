@@ -1,5 +1,10 @@
 # KirasShowbox
 
+Der vollständige Übergabe- und Pflegebericht steht in
+[`docs/SHOWBOX-BETRIEBSBERICHT.md`](docs/SHOWBOX-BETRIEBSBERICHT.md). Er beschreibt
+Paketformat, Serverpfade, Agentenrollen, Veröffentlichung, Rücksprung und
+Abnahme.
+
 Webvorschau, Kampagnen-Download und Einbettung für die Showboxes der
 KiraBridge Family. Der kostenlose Market ist erreichbar unter
 [showbox.netzwerkpunkt.de](https://showbox.netzwerkpunkt.de/).
