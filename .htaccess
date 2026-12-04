@@ -1,0 +1,5 @@
+<IfModule mod_headers.c>
+    <FilesMatch "^(current|embeds)\.json$">
+        Header always set Cache-Control "no-store"
+    </FilesMatch>
+</IfModule>

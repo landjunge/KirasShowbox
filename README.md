@@ -1,7 +1,7 @@
 # KirasShowbox
 
 Webvorschau, Kampagnen-Download und Einbettung für die Showboxes der
-KiraBridge Family. Die vorgesehene Adresse für den Market ist
+KiraBridge Family. Der kostenlose Market ist erreichbar unter
 [showbox.netzwerkpunkt.de](https://showbox.netzwerkpunkt.de/).
 
 Showbox verwendet dasselbe Projektpaket wie die Apps der KiraBridge Family.
@@ -21,7 +21,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 - [Showbox-Market](http://127.0.0.1:8000/) mit Vorschau und Kampagnen-Download.
 - [Lokales Beispiel](http://127.0.0.1:8000/embed.html?slot=kirabridge-links&source=example)
   mit Projekt und Medien aus `example/`.
-- [ZIP-Import](http://127.0.0.1:8000/preview.html?source=zip) zum Abspielen eines Kampagnenpakets.
+- [ZIP-Import](http://127.0.0.1:8000/preview.html?source=zip) zum Abspielen eines Kampagnenpakets für KiraBridge links.
 - [Zielgrößen-Renderer](http://127.0.0.1:8000/target.html) mit lokalem Beispiel und HTML-Export.
 
 ## Das Paket auf den eigenen Webserver legen
@@ -40,7 +40,8 @@ python3 -m http.server 8000 --bind 127.0.0.1
    `veroeffentlichung`. Verwende bei mehreren Herausgebern eine gemeinsame
    Sperre für den Vergleich der aktiven Nummer und den Austausch des Zeigers.
 4. Liefere den Zeiger `current.json` und die Zuordnung `embeds.json` ohne
-   Browsercache aus. Vollständig geprüfte Versionspfade dürfen dauerhaft
+   Browsercache aus. Bei Apache mit `mod_headers` übernimmt das die
+   mitgelieferte `.htaccess`. Vollständig geprüfte Versionspfade dürfen dauerhaft
    gecacht werden. Lies Projekt und Medien vor dem Aktivieren über HTTPS
    zurück. Bei anderem Ursprung, an dem ausschließlich öffentliche Pakete
    liegen, müssen diese GET-Abrufe über CORS erlaubt sein.
@@ -56,8 +57,9 @@ Im Market kopierst du unter „Zu meiner Webseite hinzufügen“ einen Link mit
 einer dauerhaften `slot`-Kennung. Der iFrame enthält keine Kampagnen-Version.
 Lasse diese Kennung und den Link unverändert. Ändere das aktive Projekt über
 `current.json` oder ordne der Kennung auf dem Server in `embeds.json` eine
-andere gültige Kombination aus App und Seite zu. Die Einbettung übernimmt die
-Zuordnung beim nächsten Abruf. Ein defekter neuer Abruf lässt die zuletzt
+andere gültige Kombination aus App und Seite zu. Prüfe den Zielkanal
+vorher und ersetze die Zuordnungsdatei im selben Verzeichnis atomar.
+Die Einbettung übernimmt die Zuordnung beim nächsten Abruf. Ein defekter neuer Abruf lässt die zuletzt
 geprüfte Darstellung sichtbar. Wenn der Browser die Speicherung in einem
 fremden iFrame einschränkt, gilt der Cache für die Dauer der offenen Einbettung.
 
