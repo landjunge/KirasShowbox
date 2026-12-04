@@ -46,3 +46,34 @@ test("tip validation rejects incorrect apps, shape, length and blank strings", (
     assert.throws(() => validateProject(foreign, foreign), /Invalid KiraBridge Showbox tips/);
   }
 });
+
+const demoTips = ["Eins", "Zwei", "Drei", "Vier", "Fünf"].map(titel => ({ titel, text: "Tipp lesen." }));
+const demo = { nach_tipp: 1, stil: "comic", titel: "Test", text: "Kurzanimation ansehen." };
+
+test("KiraBridge interludes accept only declarative styles with an interior position", () => {
+  const demos = [
+    { ...demo, nach_tipp: 4, stil: "lichtspur", titel: "🧭".repeat(72) },
+    { ...demo, nach_tipp: 1 },
+    { ...demo, nach_tipp: 2, stil: "partikel", text: "<canvas>Text</canvas>" },
+  ];
+  const value = { ...project, tipps: demoTips, demos };
+  assert.deepEqual(validateProject(value, value).demos, demos);
+  assert.throws(() => validateProject({ ...project, demos }, project), /Invalid KiraBridge Showbox demos/);
+  const channel = { ...project, app: "kiros", tipps: demoTips, demos };
+  assert.throws(() => validateProject(channel, channel), /Invalid KiraBridge Showbox tips/);
+});
+
+test("interludes reject duplicate positions, out-of-range values and untrusted fields", () => {
+  const invalid = [
+    [], null, {}, Array(1),
+    [{ ...demo, nach_tipp: 0 }], [{ ...demo, nach_tipp: demoTips.length }], [{ ...demo, nach_tipp: 1.5 }],
+    [{ ...demo, nach_tipp: "1" }], [demo, { ...demo, stil: "lichtspur" }],
+    [{ ...demo, stil: "https://example.test/script.mjs" }], [{ ...demo, markup: "<script>" }],
+    [{ ...demo, titel: "   " }], [{ ...demo, text: "x".repeat(241) }],
+    Array.from({ length: 4 }, (_, index) => ({ ...demo, nach_tipp: index + 1 })),
+  ];
+  for (const demos of invalid) {
+    assert.throws(() => validateProject({ ...project, tipps: demoTips, demos }, project), /Invalid KiraBridge Showbox demos/);
+  }
+  assert.throws(() => validateProject({ ...project, tipps: [demoTips[0]], demos: [demo] }, project), /Invalid KiraBridge Showbox demos/);
+});

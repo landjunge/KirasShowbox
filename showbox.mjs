@@ -8,6 +8,8 @@ const MIB = 1024 * 1024;
 const MAX_MEDIA_BYTES = 20 * MIB;
 const MAX_PACKAGE_BYTES = 40 * MIB;
 const MAX_DURATION_MS = 600_000;
+const DEMO_DURATION_MS = 6000;
+const DEMO_STYLES = new Set(["comic", "partikel", "lichtspur"]);
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 const MESSAGES = {
   de: {
@@ -16,6 +18,8 @@ const MESSAGES = {
     readTips: "Ersten Tipp lesen", nextTip: "Nächster Tipp", previousTip: "Vorheriger Tipp",
     backToCover: "Zurück zum Cover", playCover: "Cover abspielen", cover: "Cover",
     tipProgress: (index, count) => `Tipp ${index} von ${count}`,
+    demoProgress: (index, count) => `Demo ${index} von ${count}`,
+    nextDemo: "Nächste Demo", previousDemo: "Vorherige Demo",
     mute: "Ton ausschalten", unmute: "Ton einschalten",
     loading: "Kampagne wird geladen.", unavailable: "Keine Kampagne verfügbar.",
     stale: "Letzte gültige Kampagne. Aktualisierung derzeit nicht verfügbar.",
@@ -26,6 +30,8 @@ const MESSAGES = {
     readTips: "Read the first tip", nextTip: "Next tip", previousTip: "Previous tip",
     backToCover: "Back to the cover", playCover: "Play the cover", cover: "Cover",
     tipProgress: (index, count) => `Tip ${index} of ${count}`,
+    demoProgress: (index, count) => `Demo ${index} of ${count}`,
+    nextDemo: "Next demo", previousDemo: "Previous demo",
     mute: "Mute", unmute: "Unmute",
     loading: "Loading campaign.", unavailable: "No campaign is available.",
     stale: "Showing the last valid campaign. Updates are currently unavailable.",
@@ -48,12 +54,23 @@ function integer(value, minimum, maximum) {
   return Number.isSafeInteger(value) && value >= minimum && value <= maximum;
 }
 
+function plainText(value, limit) {
+  return typeof value === "string" && value.trim() !== "" && Array.from(value).length <= limit;
+}
+
 function validTips(tips) {
-  const plainText = (value, limit) => typeof value === "string" && value.trim() !== ""
-    && Array.from(value).length <= limit;
   return Array.isArray(tips) && tips.length >= 1 && tips.length <= 8 && Array.from(tips).every(tip =>
     isRecord(tip) && Object.keys(tip).length === 2 && Object.hasOwn(tip, "titel") && Object.hasOwn(tip, "text")
     && plainText(tip.titel, 72) && plainText(tip.text, 240));
+}
+
+function validDemos(demos, tips) {
+  return Array.isArray(demos) && demos.length >= 1 && demos.length <= 3 && Array.from(demos).every(demo =>
+    isRecord(demo) && Object.keys(demo).length === 4
+    && ["nach_tipp", "stil", "titel", "text"].every(key => Object.hasOwn(demo, key))
+    && integer(demo.nach_tipp, 1, tips.length - 1) && DEMO_STYLES.has(demo.stil)
+    && plainText(demo.titel, 72) && plainText(demo.text, 240))
+    && new Set(demos.map(demo => demo.nach_tipp)).size === demos.length;
 }
 
 export function validatePointer(value, app, seite) {
@@ -95,6 +112,10 @@ export function validateProject(value, pointer) {
   requireValue(value.wiederholen === undefined || typeof value.wiederholen === "boolean", "Invalid loop setting");
   if (Object.hasOwn(value, "tipps")) {
     requireValue(value.app === "kirabridge" && validTips(value.tipps), "Invalid KiraBridge Showbox tips");
+  }
+  if (Object.hasOwn(value, "demos")) {
+    requireValue(value.app === "kirabridge" && Object.hasOwn(value, "tipps")
+      && validDemos(value.demos, value.tipps), "Invalid KiraBridge Showbox demos");
   }
   requireValue(isRecord(value.medien) && Array.isArray(value.ebenen) && value.ebenen.length === 3
     && value.ebenen.some(layer => layer !== null), "Expected three Showbox layers");
@@ -455,7 +476,17 @@ function mediaReady(element, signal) {
   });
 }
 
-async function preparePresentation(campaign, document, parentSignal) {
+async function loadDemoPlayer(signal) {
+  if (signal.aborted) throw signal.reason;
+  const aborted = new Promise((_, reject) => {
+    signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+  });
+  const { createShowboxDemo } = await Promise.race([import("./showbox-demos.mjs"), aborted]);
+  requireValue(typeof createShowboxDemo === "function", "Showbox demo player unavailable");
+  return createShowboxDemo;
+}
+
+async function preparePresentation(campaign, document, parentSignal, allowCoverOnly = false) {
   const request = requestSignal(parentSignal, 8000);
   const layers = [];
   function dispose() {
@@ -497,8 +528,18 @@ async function preparePresentation(campaign, document, parentSignal) {
       media.src = url;
       element.append(media);
     }
-    await Promise.all(layers.flatMap(layer => layer.media ? [mediaReady(layer.media, request.signal)] : []));
-    return { layers, dispose };
+    const project = campaign.project;
+    const tips = project.app === "kirabridge" && validTips(project.tipps) ? project.tipps : [];
+    const demos = project.app === "kirabridge" && validDemos(project.demos, tips)
+      ? [...project.demos].sort((first, second) => first.nach_tipp - second.nach_tipp) : [];
+    const media = Promise.all(layers.flatMap(layer => layer.media ? [mediaReady(layer.media, request.signal)] : []));
+    const demoPlayer = demos.length ? loadDemoPlayer(request.signal).catch(error => {
+      if (!allowCoverOnly || parentSignal.aborted) throw error;
+      return null;
+    }) : null;
+    const [, createDemo] = await Promise.all([media, demoPlayer]);
+    // A cached cover and its tips stay usable if the optional player is unavailable on reload.
+    return { layers, dispose, tips, demos: createDemo ? demos : [], createDemo };
   } catch (error) {
     dispose();
     throw error;
@@ -524,6 +565,9 @@ function makeTipReader(document) {
   panel.className = "showbox-tip";
   panel.tabIndex = 0;
   panel.hidden = true;
+  const visual = document.createElement("div");
+  visual.className = "showbox-tip-visual";
+  visual.hidden = true;
   const title = document.createElement("h3");
   title.className = "showbox-tip-title";
   const text = document.createElement("p");
@@ -531,11 +575,21 @@ function makeTipReader(document) {
   const progress = document.createElement("p");
   progress.className = "showbox-tip-progress";
   progress.setAttribute("aria-hidden", "true");
-  panel.append(title, text, progress);
+  panel.append(visual, title, text, progress);
   const announcement = document.createElement("p");
   announcement.className = "showbox-tip-announcement";
   announcement.setAttribute("role", "status");
-  return { panel, title, text, progress, announcement };
+  return { panel, visual, title, text, progress, announcement };
+}
+
+function helpPages({ tips, demos }) {
+  return tips.flatMap((content, index) => {
+    const number = index + 1;
+    const pages = [{ key: `tip:${number}`, content, number }];
+    const demoIndex = demos.findIndex(demo => demo.nach_tipp === number);
+    if (demoIndex >= 0) pages.push({ key: `demo:${number}`, content: demos[demoIndex], number: demoIndex + 1, demo: true });
+    return pages;
+  });
 }
 
 function availableCampaigns(state) {
@@ -599,8 +653,12 @@ export function mountShowbox(host, {
   let statusError;
   let active;
   let presentation;
-  let tips = [];
-  let tipIndex = -1;
+  let pages = [];
+  let pageIndex = -1;
+  let autoDemoIndex = -1;
+  let shownDemo;
+  let demoPlayer;
+  let segmentOffset = 0;
   let playing = !motion.matches;
   let muted = true;
   let visible = true;
@@ -631,12 +689,13 @@ export function mountShowbox(host, {
   }
 
   function controls() {
-    const reading = tipIndex >= 0;
-    const nextIsTip = tipIndex + 1 < tips.length;
+    const reading = pageIndex >= 0;
+    const nextPage = pages[pageIndex + 1];
     const otherCampaign = availableCampaigns(state).length > 1;
-    const nextLabel = reading ? words.nextTip : words.readTips;
-    const previousLabel = tipIndex === 0 ? words.backToCover : words.previousTip;
-    label(buttons.next, nextIsTip || (reading && !otherCampaign) ? nextLabel : words.next);
+    const nextLabel = !reading ? words.readTips : nextPage?.demo ? words.nextDemo : words.nextTip;
+    const previousLabel = pageIndex === 0 ? words.backToCover
+      : pages[pageIndex - 1]?.demo ? words.previousDemo : words.previousTip;
+    label(buttons.next, nextPage || (reading && !otherCampaign) ? nextLabel : words.next);
     label(buttons.previous, reading ? previousLabel : words.previous);
     label(buttons.play, reading ? words.playCover : playing ? words.stop : words.play);
     label(buttons.sound, muted ? words.unmute : words.mute);
@@ -644,39 +703,62 @@ export function mountShowbox(host, {
     buttons.sound.dataset.active = String(!muted);
     buttons.play.disabled = !active;
     buttons.sound.disabled = !presentation?.layers.some(layer => layer.video);
-    for (const [button, allowed] of [[buttons.next, nextIsTip || otherCampaign], [buttons.previous, reading || otherCampaign]]) {
-      button.disabled = !tips.length && !allowed;
+    for (const [button, allowed] of [[buttons.next, Boolean(nextPage) || otherCampaign], [buttons.previous, reading || otherCampaign]]) {
+      button.disabled = !pages.length && !allowed;
       // Keep boundary controls focusable while reading.
-      if (tips.length && !allowed) button.setAttribute("aria-disabled", "true");
+      if (pages.length && !allowed) button.setAttribute("aria-disabled", "true");
       else button.removeAttribute("aria-disabled");
     }
   }
 
-  function renderTip(resetScroll = false) {
+  function showDemo(content) {
+    if (shownDemo === content) return;
+    demoPlayer?.destroy();
+    demoPlayer = undefined;
+    shownDemo = content;
+    reader.visual.replaceChildren();
+    reader.visual.hidden = !content;
+    if (content) {
+      demoPlayer = presentation.createDemo(document, content.stil);
+      reader.visual.append(demoPlayer.element);
+    }
+  }
+
+  function renderReader(resetScroll = false) {
     if (!reader) return;
-    const tip = tips[tipIndex];
-    stage.classList.toggle("showbox-stage-reading", Boolean(tip));
-    if (!tip) {
+    const page = pages[pageIndex];
+    const automatic = autoDemoIndex >= 0;
+    const content = automatic ? presentation.demos[autoDemoIndex] : page?.content;
+    const demo = automatic || page?.demo;
+    showDemo(demo ? content : undefined);
+    stage.classList.toggle("showbox-stage-reading", Boolean(content));
+    reader.panel.classList.toggle("showbox-tip-demo", Boolean(demo));
+    reader.panel.classList.toggle("showbox-tip-program", automatic);
+    if (!content) {
       if (document.activeElement === reader.panel) buttons.play.focus({ preventScroll: true });
       reader.panel.hidden = true;
       reader.announcement.textContent = resetScroll ? words.cover : "";
       return;
     }
-    const progress = words.tipProgress(tipIndex + 1, tips.length);
-    reader.title.textContent = tip.titel;
-    reader.text.textContent = tip.text;
+    const progress = demo
+      ? words.demoProgress(automatic ? autoDemoIndex + 1 : page.number, presentation.demos.length)
+      : words.tipProgress(page.number, presentation.tips.length);
+    reader.title.textContent = content.titel;
+    reader.text.textContent = content.text;
+    reader.text.hidden = automatic;
+    reader.progress.hidden = automatic;
     reader.progress.textContent = progress;
     reader.panel.setAttribute("aria-label", progress);
     reader.panel.hidden = false;
     if (resetScroll) reader.panel.scrollTop = 0;
-    const announcement = `${progress}. ${tip.titel}`;
+    const announcement = automatic ? "" : `${progress}. ${content.titel}`;
     if (reader.announcement.textContent !== announcement) reader.announcement.textContent = announcement;
   }
 
   function setLocale(next) {
     words = String(next).toLowerCase().startsWith("en") ? MESSAGES.en : MESSAGES.de;
     root.setAttribute("aria-label", seite === "links" ? words.left : words.right);
-    renderTip();
+    renderReader();
     controls();
     showStatus(statusName, statusError);
   }
@@ -715,10 +797,28 @@ export function mountShowbox(host, {
 
   function animate(now) {
     frame = undefined;
-    if (!active || !playing || tipIndex >= 0 || !visible || document.hidden) return;
+    if (!active || !playing || pageIndex >= 0 || !visible || document.hidden) return;
     started ??= now;
     const duration = active.project.dauer_ms;
-    const elapsed = now - started;
+    const elapsed = segmentOffset + now - started;
+    if (autoDemoIndex >= 0) {
+      if (motion.matches) return;
+      if (elapsed >= DEMO_DURATION_MS) {
+        const next = autoDemoIndex + 1;
+        autoDemoIndex = next < presentation.demos.length ? next : -1;
+        renderReader();
+        resetPlayback();
+        return;
+      }
+      frame = window.requestAnimationFrame(animate);
+      return;
+    }
+    if (elapsed >= duration && presentation.demos.length && !motion.matches) {
+      autoDemoIndex = 0;
+      renderReader();
+      resetPlayback();
+      return;
+    }
     if (elapsed >= duration && !active.project.wiederholen) {
       playing = false;
       started = undefined;
@@ -730,26 +830,35 @@ export function mountShowbox(host, {
     frame = window.requestAnimationFrame(animate);
   }
 
-  function resetPlayback() {
+  function resetPlayback(preserveProgram = false) {
+    const hold = preserveProgram && presentation?.demos.length;
+    if (hold && started !== undefined) segmentOffset += Math.max(0, window.performance.now() - started);
+    else if (!hold) segmentOffset = 0;
     stopFrame();
-    paint(0, false);
-    if (active && playing && tipIndex < 0 && visible && !document.hidden) {
+    const showCover = pageIndex < 0 && autoDemoIndex < 0;
+    const canPlay = playing && visible && !document.hidden;
+    paint(showCover && active ? Math.min(segmentOffset, active.project.dauer_ms - 1) : 0, false);
+    if (canPlay && !motion.matches) demoPlayer?.play();
+    else demoPlayer?.pause();
+    if (active && canPlay && pageIndex < 0 && (autoDemoIndex < 0 || !motion.matches)) {
       frame = window.requestAnimationFrame(animate);
     }
   }
 
   function commitPresentation(campaign, prepared) {
     const former = presentation;
-    const formerTip = tipIndex;
+    const formerPage = pages[pageIndex]?.key;
+    const formerPageIndex = pageIndex;
     const sameCampaign = active?.pointer.kampagne === campaign.pointer.kampagne;
     active = campaign;
     presentation = prepared;
-    // Older players could cache optional fields they did not understand.
-    tips = reader && campaign.project.app === app && validTips(campaign.project.tipps) ? campaign.project.tipps : [];
-    tipIndex = sameCampaign ? Math.min(tipIndex, tips.length - 1) : -1;
+    pages = reader ? helpPages(prepared) : [];
+    const matchingPage = pages.findIndex(page => page.key === formerPage);
+    pageIndex = sameCampaign && formerPage ? (matchingPage >= 0 ? matchingPage : Math.min(pageIndex, pages.length - 1)) : -1;
+    autoDemoIndex = -1;
     for (const layer of former?.layers ?? []) layer.element.remove();
     stage.prepend(...prepared.layers.map(layer => layer.element));
-    renderTip(formerTip !== tipIndex);
+    renderReader(formerPageIndex !== pageIndex);
     root.dataset.showboxVersion = campaign.pointer.version;
     root.dataset.showboxPublication = String(campaign.pointer.veroeffentlichung ?? "");
     root.dataset.showboxCampaign = campaign.pointer.kampagne;
@@ -760,7 +869,7 @@ export function mountShowbox(host, {
   async function display(next, staged) {
     const campaign = selectedCampaign(next);
     if (campaign && !matchingPackage(campaign, active)) {
-      const prepared = staged ?? await preparePresentation(campaign, document, scope.signal);
+      const prepared = staged ?? await preparePresentation(campaign, document, scope.signal, true);
       if (scope.signal.aborted) {
         prepared.dispose();
         return;
@@ -844,10 +953,11 @@ export function mountShowbox(host, {
   }
 
   function move(amount) {
-    const targetTip = tipIndex + amount;
-    if (tips.length && targetTip >= -1 && targetTip < tips.length) {
-      tipIndex = targetTip;
-      renderTip(true);
+    const targetPage = pageIndex + amount;
+    if (pages.length && targetPage >= -1 && targetPage < pages.length) {
+      pageIndex = targetPage;
+      autoDemoIndex = -1;
+      renderReader(true);
       resetPlayback();
       controls();
       return;
@@ -863,14 +973,15 @@ export function mountShowbox(host, {
   buttons.next.addEventListener("click", () => move(1));
   buttons.previous.addEventListener("click", () => move(-1));
   buttons.play.addEventListener("click", () => {
-    if (tipIndex >= 0) {
-      tipIndex = -1;
+    if (pageIndex >= 0) {
+      pageIndex = -1;
       playing = true;
-      renderTip(true);
+      renderReader(true);
+      resetPlayback();
     } else {
       playing = !playing;
+      resetPlayback(true);
     }
-    resetPlayback();
     controls();
   });
   buttons.sound.addEventListener("click", () => {
@@ -881,16 +992,17 @@ export function mountShowbox(host, {
     controls();
   });
   function visibility() {
-    resetPlayback();
+    resetPlayback(true);
     if (!document.hidden) refresh();
   }
   document.addEventListener("visibilitychange", visibility);
   window.addEventListener("online", refresh);
-  motion.addEventListener("change", resetPlayback);
+  const motionChange = () => resetPlayback(true);
+  motion.addEventListener("change", motionChange);
   const intersection = window.IntersectionObserver ? new window.IntersectionObserver(([entry]) => {
     if (visible === entry.isIntersecting) return;
     visible = entry.isIntersecting;
-    resetPlayback();
+    resetPlayback(true);
   }) : null;
   intersection?.observe(root);
   const timer = window.setInterval(() => { if (!document.hidden) refresh(); }, pollIntervalMs);
@@ -934,8 +1046,9 @@ export function mountShowbox(host, {
       window.clearInterval(timer);
       document.removeEventListener("visibilitychange", visibility);
       window.removeEventListener("online", refresh);
-      motion.removeEventListener("change", resetPlayback);
+      motion.removeEventListener("change", motionChange);
       intersection?.disconnect();
+      demoPlayer?.destroy();
       presentation?.dispose();
       storage.close();
       root.remove();
