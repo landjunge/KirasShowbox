@@ -32,7 +32,7 @@ h1 { margin: .75rem 0 0; font-size: clamp(2.85rem, 11vw, 6.25rem); letter-spacin
 .player { padding: .65rem; background: #211721; }
 .transmission iframe { display: block; width: 100%; aspect-ratio: 1 / 1.1; min-height: 23rem; border: 0; }
 
-.clock { display: grid; align-content: center; gap: .75rem; background: radial-gradient(ellipse at 30% 73%, #5e2345, transparent 75%), #2b1327; }
+.clock { display: grid; align-content: center; gap: .75rem; background: linear-gradient(135deg, #481d3b, #2b1327 74%); }
 .clock time { font-size: clamp(2.5rem, 9.5vw, 5.8rem); line-height: 1; letter-spacing: -.035em; font-weight: 740; font-variant-numeric: tabular-nums; color: #ffc9dd; }
 .clock p { margin: 0; color: var(--soft); }
 
