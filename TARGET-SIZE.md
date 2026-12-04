@@ -41,9 +41,9 @@ gespeicherte Textebenen als Text. Ein bereits in ein Bild gerasterter Text
 bleibt Teil der Originaldatei. Das lokale Beispiel nutzt zusätzlich
 ziel_layout als optionales Feld in projekt.json. Das Paket wird mit Format 1
 gelesen, der bestehende Player spielt weiterhin die regulären Ebenen ab.
-Der Produktions-Publisher akzeptiert derzeit nur seine vorhandenen
-Projektfelder. Das Beispiel mit ziel_layout bleibt ein lokales und
-ZIP-basiertes Prüfstück.
+Der Publisher prüft das optionale Ziellayout vor dem Bereitstellen.
+Ein veröffentlichtes oder als ZIP heruntergeladenes Projekt enthält
+dieselben Layoutdaten in `projekt.json`.
 
 Unterstützt werden version mit Wert 1, hintergrund und schriftfarbe als
 sechsstellige Hex-Farben mit führendem Doppelkreuz, wechsel_ab als
