@@ -1,0 +1,68 @@
+:root {
+  color-scheme: dark;
+  font-family: "Avenir Next", Avenir, system-ui, sans-serif;
+  color: #fff3f8;
+  background: #170d15;
+  --pink: #fbb0d0;
+  --soft: #d3b0c1;
+  --rule: #725067;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; text-underline-offset: .22em; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid #fff3f8; outline-offset: 4px; }
+::selection { color: #260e20; background: var(--pink); }
+
+.programme { width: min(94%, 53rem); margin: 0 auto; padding: 2rem 0 4rem; }
+.programme-head { border-bottom: 1px solid var(--rule); padding: 0 0 1.5rem; }
+.market-link { display: inline-block; font-weight: 720; }
+h1 { margin: .75rem 0 0; font-size: clamp(2.85rem, 11vw, 6.25rem); letter-spacing: -.037em; line-height: .96; }
+.programme-grid { display: grid; grid-template-columns: minmax(9.5rem, .42fr) minmax(0, 1fr); gap: clamp(1.25rem, 5vw, 4rem); padding-top: 1.7rem; }
+.channels { display: grid; align-content: start; }
+.channels a { border-bottom: 1px solid var(--rule); padding: .8rem 0; text-decoration: none; font-weight: 650; color: var(--soft); }
+.channels a:hover, .channels [aria-current="page"] { color: #fff3f8; }
+.channels [aria-current="page"] { border-bottom-color: var(--pink); text-decoration: underline; text-decoration-color: var(--pink); }
+.broadcast { min-width: 0; }
+.broadcast-screen { min-height: 23rem; padding: clamp(1rem, 4vw, 2rem); background: #302032; border: 1px solid var(--rule); border-radius: .75rem; overflow: hidden; }
+.broadcast-screen h2 { margin: 0; font-size: clamp(1.5rem, 5.3vw, 2.45rem); letter-spacing: -.028em; }
+.player { padding: .65rem; background: #211721; }
+.transmission iframe { display: block; width: 100%; aspect-ratio: 1 / 1.1; min-height: 23rem; border: 0; }
+
+.clock { display: grid; align-content: center; gap: .75rem; background: radial-gradient(ellipse at 30% 73%, #5e2345, transparent 75%), #2b1327; }
+.clock time { font-size: clamp(2.5rem, 9.5vw, 5.8rem); line-height: 1; letter-spacing: -.035em; font-weight: 740; font-variant-numeric: tabular-nums; color: #ffc9dd; }
+.clock p { margin: 0; color: var(--soft); }
+
+.music { background: #25172a; }
+.record { width: min(43%, 8rem); margin: 1.1rem auto; aspect-ratio: 1; border-radius: 50%; border: .2rem solid #a1728d; background: radial-gradient(circle at 54% 46%, #fff0f8 0 2%, transparent 3%), radial-gradient(circle, #f8b4cf 0 10%, #291a2b 11% 22%, #815971 23% 24%, #351f35 25% 35%, #815971 36% 37%, #351f35 38% 49%, #815971 50% 51%, #211321 52%); }
+.music.playing .record { animation: turn 6s linear infinite; }
+@keyframes turn { to { transform: rotate(1turn); } }
+.music label { display: block; font-weight: 700; }
+.music input { width: 100%; margin-top: .55rem; }
+.music p { color: var(--soft); overflow-wrap: anywhere; }
+.music audio { width: 100%; }
+
+.weather { background: radial-gradient(ellipse at 86% 22%, #4f536b, transparent 60%), #242435; }
+.weather output { display: block; margin-top: 1.6rem; font-size: clamp(3.2rem, 12vw, 6.35rem); line-height: .95; letter-spacing: -.036em; font-weight: 740; }
+.weather-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .9rem; margin-top: 2rem; }
+.weather-footer button { border: 1px solid #ac91a4; color: inherit; background: #3a2a3d; border-radius: .4rem; padding: .55rem .7rem; }
+.weather-footer button:disabled { opacity: .7; }
+
+.news { background: #382032; }
+.bulletin { list-style: none; padding: 0; margin: 1.6rem 0 0; }
+.bulletin li { border-top: 1px solid var(--rule); padding: 1.12rem 0; }
+.bulletin time { display: block; font-size: .88rem; color: #f3bdd4; margin-bottom: .35rem; }
+.bulletin a { font-size: clamp(1.05rem, 3vw, 1.43rem); font-weight: 650; }
+
+@media (max-width: 42rem) {
+  .programme-grid { grid-template-columns: 1fr; }
+  .channels { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 0 .8rem; }
+  .programme { width: min(91%, 30rem); padding-top: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music.playing .record { animation: none; }
+}

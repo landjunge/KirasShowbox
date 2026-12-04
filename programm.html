@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; frame-src 'self'; connect-src https://api.open-meteo.com; media-src blob:; base-uri 'none'; form-action 'none'">
+  <title>Programm · Kira Showbox</title>
+  <link rel="stylesheet" href="./programm.css">
+  <script type="module" src="./programm.mjs"></script>
+</head>
+<body>
+  <main class="programme">
+    <header class="programme-head">
+      <a class="market-link" href="./">Kira Showbox</a>
+      <h1>Auf Sendung.</h1>
+    </header>
+    <div class="programme-grid">
+      <nav class="channels" aria-label="Beiträge">
+        <a href="?beitrag=links" data-channel="links" aria-current="page">KiraBridge links</a>
+        <a href="?beitrag=rechts" data-channel="rechts">KiraBridge rechts</a>
+        <a href="?beitrag=uhr" data-channel="uhr">Uhr</a>
+        <a href="?beitrag=musik" data-channel="musik">MP3-Player</a>
+        <a href="?beitrag=wetter" data-channel="wetter">Wetter</a>
+        <a href="?beitrag=news" data-channel="news">KI-News</a>
+      </nav>
+      <div class="broadcast">
+        <section class="broadcast-screen player" data-screen="links rechts" aria-label="KiraBridge Showbox">
+          <div class="transmission" id="transmission"></div>
+          <noscript><a href="./embed.html?slot=kirabridge-links">KiraBridge-Showbox öffnen</a></noscript>
+        </section>
+        <section class="broadcast-screen clock" data-screen="uhr" aria-labelledby="clock-title" hidden>
+          <h2 id="clock-title">Uhr</h2>
+          <time id="clock-time">--:--:--</time>
+          <p id="clock-date"></p>
+        </section>
+        <section class="broadcast-screen music" data-screen="musik" aria-labelledby="music-title" hidden>
+          <h2 id="music-title">MP3-Player</h2>
+          <div class="record" aria-hidden="true"></div>
+          <label for="track">Deine MP3 auswählen</label>
+          <input id="track" type="file" accept=".mp3,audio/mpeg">
+          <p id="track-status" role="status">Die Datei bleibt auf deinem Gerät.</p>
+          <audio id="audio" controls preload="none" hidden></audio>
+        </section>
+        <section class="broadcast-screen weather" data-screen="wetter" aria-labelledby="weather-title" hidden>
+          <h2 id="weather-title">Wetter in Berlin</h2>
+          <output id="temperature" aria-label="Aktuelle Temperatur">–</output>
+          <p id="weather-condition" role="status">Wetter wird geladen …</p>
+          <div class="weather-footer">
+            <a href="https://open-meteo.com/en/docs" rel="noreferrer">Open-Meteo</a>
+            <button type="button" id="weather-refresh">Aktualisieren</button>
+          </div>
+        </section>
+        <section class="broadcast-screen news" data-screen="news" aria-labelledby="news-title" hidden>
+          <h2 id="news-title">KI-News</h2>
+          <ul class="bulletin">
+            <li><time datetime="2026-12-03">3. Dezember 2026</time>
+              <a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/" rel="noreferrer">Google fasst seine November-Ankündigungen zu Gemini 4 zusammen</a>
+            </li>
+            <li><time datetime="2026-12-02">2. Dezember 2026</time>
+              <a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/" rel="noreferrer">OpenAI erweitert den Zugang zu Dots in ChatGPT</a>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
