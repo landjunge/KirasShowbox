@@ -23,7 +23,11 @@ function memoryStorage() {
 
 function publish(entry) {
   const key = `${entry.app}/${entry.seite}`;
-  if (active?.key === key || pending?.key === key) return;
+  if (active?.key === key) {
+    clearPending();
+    return;
+  }
+  if (pending?.key === key) return;
   clearPending();
   const element = document.createElement("div");
   element.hidden = true;
