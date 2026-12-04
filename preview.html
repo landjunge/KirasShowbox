@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Showbox · Vorschau</title>
+  <link rel="stylesheet" href="showbox.css">
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="preview.mjs"></script>
+</head>
+<body>
+  <main class="preview-page">
+    <h1>Showbox-Vorschau</h1>
+    <div id="preview"></div>
+    <output id="current" aria-live="polite"></output>
+    <div class="preview-actions">
+      <label id="zip-label">Kampagnen-ZIP importieren
+        <input type="file" id="zip" accept=".zip,application/zip">
+      </label>
+      <button id="zip-download" type="button" hidden>Aktives Paket als ZIP</button>
+      <span id="import-result" role="status"></span>
+    </div>
+  </main>
+</body>
+</html>

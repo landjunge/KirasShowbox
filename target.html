@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Showbox · Zielgröße</title>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="target.css">
+  <link rel="stylesheet" href="target-scene.css">
+  <script type="module" src="target.mjs"></script>
+</head>
+<body>
+  <main class="target-page">
+    <nav class="target-nav" aria-label="Showbox"><a href="preview.html">Showbox-Vorschau</a></nav>
+    <h1>Showbox für eine Zielgröße</h1>
+    <form id="target-form" class="target-form">
+      <label class="target-source">Kampagnenquelle
+        <select id="target-source">
+          <option value="live">Aktives Paket</option>
+          <option value="example">Beispielpaket</option>
+          <option value="zip">Kampagnen-ZIP</option>
+        </select>
+      </label>
+      <label id="target-zip-label" hidden>ZIP-Datei
+        <input type="file" id="target-zip" accept=".zip,application/zip">
+      </label>
+      <label class="target-field">Breite (px)
+        <input id="target-width" type="number" inputmode="numeric" min="160" max="4096" step="1" value="720" required>
+      </label>
+      <label class="target-field">Höhe (px)
+        <input id="target-height" type="number" inputmode="numeric" min="160" max="4096" step="1" value="720" required>
+      </label>
+      <div class="target-options">
+        <button id="target-render" type="submit">Für Zielgröße neu rendern</button>
+        <button id="target-download" type="button" disabled>Zielfassung als ZIP</button>
+      </div>
+    </form>
+    <output id="target-status" role="status" aria-live="polite"></output>
+    <figure id="target-result" hidden>
+      <div id="target-frame"></div>
+      <figcaption>
+        <ul id="target-notes"></ul>
+      </figcaption>
+    </figure>
+  </main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kira Showbox Market</title>
+  <link rel="stylesheet" href="showbox.css">
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="market.mjs"></script>
+</head>
+<body>
+  <header class="market-header">
+    <a class="wordmark" href="./">Kira Showbox</a>
+    <a href="README.md">Selbst hosten</a>
+  </header>
+  <main class="market">
+    <h1>Showbox Market</h1>
+    <p class="market-subtitle">Kostenlose animierte Szenen für deine Webseite.</p>
+    <div class="market-layout">
+      <nav class="market-catalog" aria-label="Kampagnen" id="catalog"></nav>
+      <article class="market-preview" aria-labelledby="selected-name">
+        <div class="market-preview-heading">
+          <div>
+            <h2 id="selected-name"></h2>
+            <p id="selected-app"></p>
+          </div>
+          <a id="open-preview" target="_blank" rel="noopener">Vorschau öffnen</a>
+        </div>
+        <div class="market-actions">
+          <button type="button" id="copy-link">Link kopieren</button>
+          <button type="button" id="show-embed" aria-controls="embed-panel" aria-expanded="false">Zu meiner Webseite hinzufügen</button>
+          <button type="button" id="download-zip">ZIP herunterladen</button>
+          <a id="target-link">Für Zielgröße neu rendern</a>
+        </div>
+        <div id="market-player"></div>
+        <div id="embed-panel" class="market-embed" hidden>
+          <label for="embed-code">Einbettcode</label>
+          <textarea id="embed-code" readonly rows="4" spellcheck="false"></textarea>
+          <button type="button" id="copy-embed">Einbettcode kopieren</button>
+        </div>
+        <p class="market-message" id="market-message" role="status"></p>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "app": "kirabridge",
+  "seite": "links",
+  "kampagne": "zielgroesse",
+  "version": "1.0.0",
+  "paket": "pakete/zielgroesse/1.0.0/",
+  "veroeffentlichung": 1,
+  "sha256": "c7a49a47d395a49b0339caa97f89acd8789577771a64cab4a7d950a1b4700619"
+}

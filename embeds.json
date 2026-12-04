@@ -1,0 +1,14 @@
+{
+  "kirabridge-links": {"app":"kirabridge","seite":"links"},
+  "kirabridge-rechts": {"app":"kirabridge","seite":"rechts"},
+  "threaddesk-links": {"app":"threaddesk","seite":"links"},
+  "threaddesk-rechts": {"app":"threaddesk","seite":"rechts"},
+  "4allpass-links": {"app":"4allpass","seite":"links"},
+  "4allpass-rechts": {"app":"4allpass","seite":"rechts"},
+  "tollgate-links": {"app":"tollgate","seite":"links"},
+  "tollgate-rechts": {"app":"tollgate","seite":"rechts"},
+  "agent-authority-links": {"app":"agent-authority","seite":"links"},
+  "agent-authority-rechts": {"app":"agent-authority","seite":"rechts"},
+  "kiros-links": {"app":"kiros","seite":"links"},
+  "kiros-rechts": {"app":"kiros","seite":"rechts"}
+}

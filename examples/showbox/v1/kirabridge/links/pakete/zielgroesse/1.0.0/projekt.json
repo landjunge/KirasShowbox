@@ -1,0 +1,58 @@
+{
+  "app": "kirabridge",
+  "seite": "links",
+  "kampagne": "zielgroesse",
+  "version": "1.0.0",
+  "format": 1,
+  "dauer_ms": 8000,
+  "ebenen": [
+    {
+      "typ": "bild",
+      "medium": "medien/original.png"
+    },
+    {
+      "typ": "text",
+      "text": "Wähle den Agenten für deinen Auftrag. Dieser Text kann bei schmalen Formaten in mehreren Zeilen stehen und neben dem Originalmotiv im Querformat Platz finden."
+    },
+    null
+  ],
+  "medien": {
+    "medien/original.png": {
+      "bytes": 88410,
+      "sha256": "df48979210f0d2fda32ca1c704f818f8c57fa40cdcf8cc7f682616263f7a8f75"
+    }
+  },
+  "ziel_layout": {
+    "version": 1,
+    "hintergrund": "#261b2e",
+    "schriftfarbe": "#fff1f8",
+    "wechsel_ab": 1.24,
+    "geometrie": [
+      {
+        "typ": "rechteck",
+        "x": 2,
+        "y": 2,
+        "breite": 96,
+        "hoehe": 96,
+        "rundung": 5,
+        "farbe": "#301f3a"
+      },
+      {
+        "typ": "kreis",
+        "x": 87,
+        "y": 19,
+        "radius": 8,
+        "farbe": "#44284e"
+      },
+      {
+        "typ": "linie",
+        "x1": 12,
+        "y1": 96,
+        "x2": 88,
+        "y2": 96,
+        "strich": 0.3,
+        "farbe": "#e989bc"
+      }
+    ]
+  }
+}
