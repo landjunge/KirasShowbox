@@ -18,7 +18,11 @@ gelegt. Eine neu gestaltete Version erhält einen neuen Pfad.
 <!-- family-discovery-v1 -->
 ## Einstieg
 
-Öffne den Showbox-Market oder starte das lokale Beispiel unten. Die Vorschau lässt sich unabhängig von den übrigen Werkzeugen ausprobieren.
+**Zeig Inhalte als Webvorschau und bette sie auf einer anderen Seite ein.**
+
+Showbox ist wie ein kleiner Webplayer für Inhalte aus der Family: Du kannst ein vorbereitetes Paket im Browser ansehen, teilen oder auf einer eigenen Seite einbetten. Wer selbst hostet, kann die angezeigte Fassung austauschen, ohne den Einbettungslink jedes Mal zu ändern.
+
+Den Webplayer und das lokale Beispiel kannst du separat ausprobieren. Die Einbindung in weitere Oberflächen der Family ist noch in Entwicklung.
 
 [KiraBridge Family: Übersicht](https://github.com/landjunge/KiraBridge#the-kirabridge-family)
 
