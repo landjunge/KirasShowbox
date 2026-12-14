@@ -16,6 +16,8 @@ You can try the web player and the local example on their own. Integration into 
 
 [KiraBridge Family overview](https://github.com/landjunge/KiraBridge#the-kirabridge-family) · [See open tasks and report issues](https://github.com/landjunge/KirasShowbox/issues)
 
+**Good first issues:** [Check the first web preview](https://github.com/landjunge/KirasShowbox/issues/1) · [Check the local example](https://github.com/landjunge/KirasShowbox/issues/2).
+
 ## License
 
 [Netzwerkpunkt Personal Use License 1.0](LICENSE).
