@@ -30,6 +30,8 @@ Den Webplayer und das lokale Beispiel kannst du separat ausprobieren. Die Einbin
 
 **Mitmachen:** [Offene Aufgaben und Fehler ansehen](https://github.com/landjunge/KirasShowbox/issues).
 
+**Erste Aufgaben zum Mitmachen:** [Erste Webvorschau prüfen](https://github.com/landjunge/KirasShowbox/issues/1) · [Lokales Beispiel prüfen](https://github.com/landjunge/KirasShowbox/issues/2).
+
 ## Das Beispiel lokal starten
 
 Starte im Verzeichnis dieses Repositories einen lokalen Webserver.
