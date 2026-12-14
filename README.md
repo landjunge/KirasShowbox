@@ -1,5 +1,7 @@
 # KirasShowbox
 
+**Deutsch** · [English](README.en.md)
+
 Der vollständige Übergabe- und Pflegebericht steht in
 [`docs/SHOWBOX-BETRIEBSBERICHT.md`](docs/SHOWBOX-BETRIEBSBERICHT.md). Er beschreibt
 Paketformat, Serverpfade, Agentenrollen, Veröffentlichung, Rücksprung und
