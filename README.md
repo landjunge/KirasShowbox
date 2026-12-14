@@ -15,6 +15,15 @@ Projektdatei nennt die relative Datei, ihre Bytezahl und die SHA-256-Prüfsumme.
 In der Auslieferung wird das entpackte Paket auf einen festen Versionspfad
 gelegt. Eine neu gestaltete Version erhält einen neuen Pfad.
 
+<!-- family-discovery-v1 -->
+## Einstieg
+
+Öffne den Showbox-Market oder starte das lokale Beispiel unten. Die Vorschau lässt sich unabhängig von den übrigen Werkzeugen ausprobieren.
+
+[KiraBridge Family: Übersicht](https://github.com/landjunge/KiraBridge#the-kirabridge-family)
+
+**Mitmachen:** [Offene Aufgaben und Fehler ansehen](https://github.com/landjunge/KirasShowbox/issues).
+
 ## Das Beispiel lokal starten
 
 Starte im Verzeichnis dieses Repositories einen lokalen Webserver.
