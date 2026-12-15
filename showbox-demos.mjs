@@ -1,3 +1,7 @@
+import { ABLAUF_SCENES } from './showbox-ablaeufe.mjs';
+import { DRAHT_SCENES } from './showbox-drahtgitter.mjs';
+import { GEFECHT_SCENES } from './showbox-gefechte.mjs';
+
 const SIZE = 512;
 const DURATION = 6000;
 const TAU = Math.PI * 2;
@@ -386,6 +390,9 @@ const SCENES = Object.freeze({
   comic: { draw: comic, still: 0.43 },
   partikel: { draw: orbitFrame, still: 0.52 },
   lichtspur: { draw: lightCity, still: 0.40 },
+  ...ABLAUF_SCENES,
+  ...DRAHT_SCENES,
+  ...GEFECHT_SCENES,
 });
 
 function cssVisible(element, view) {
