@@ -14,9 +14,28 @@ let pool = SETS.alle;
 let order = mischen(pool, randomUnit);
 let index = 0, player, timer, paused = motion.matches;
 
+let remaining = SLOT_MS, deadline = null;
+
+function updatePlayback() {
+  if (deadline !== null) {
+    clearTimeout(timer);
+    remaining = Math.max(0, deadline - performance.now());
+    deadline = null;
+  }
+  if (paused || document.hidden) {
+    player.pause();
+    return;
+  }
+  player.play();
+  deadline = performance.now() + remaining;
+  timer = setTimeout(() => step(1), remaining);
+}
+
 function show() {
   const flow = order[index];
   clearTimeout(timer);
+  deadline = null;
+  remaining = SLOT_MS;
   player?.destroy();
   player = createShowboxDemo(document, flow.stil);
   stage.replaceChildren(player.element);
@@ -24,7 +43,7 @@ function show() {
   text.textContent = flow.text;
   count.textContent = `${index + 1}/${order.length}`;
   live.textContent = `Demo ${index + 1} von ${order.length}. ${flow.produkt}: ${flow.titel}. ${flow.text}`;
-  if (paused) player.pause(); else { player.play(); timer = setTimeout(() => step(1), SLOT_MS); }
+  updatePlayback();
 }
 
 function step(direction) {
@@ -38,7 +57,7 @@ function setPaused(value) {
   paused = value;
   toggle.textContent = paused ? "Abspielen" : "Pause";
   toggle.setAttribute("aria-pressed", String(paused));
-  show();
+  if (player) updatePlayback(); else show();
 }
 
 $("next").addEventListener("click", () => step(1));
@@ -53,5 +72,5 @@ document.addEventListener("keydown", event => {
   else if (event.key === " ") { event.preventDefault(); setPaused(!paused); }
 });
 motion.addEventListener("change", () => setPaused(motion.matches));
-document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else if (!paused) show(); });
+document.addEventListener("visibilitychange", updatePlayback);
 setPaused(paused);
