@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Ablauf-Demos · Kira Showbox</title>
+  <link rel="stylesheet" href="./demos.css">
+  <script type="module" src="./demos.mjs"></script>
+</head>
+<body>
+  <main class="reel">
+    <header>
+      <a href="./">Kira Showbox</a>
+      <h1>Kurze Demos, zufällig gemischt.</h1>
+      <p>Stumme Mini-Demos im Stil alter 64k-Intros: 20 Abläufe aus unseren Tools, 50 Drahtgitter-Raumszenen, 50 Luftkämpfe und 50 Roboterkämpfe.</p>
+      <fieldset class="reel-set"><legend>Reihe</legend>
+        <label><input type="radio" name="reihe" value="alle" checked> Alle (170)</label>
+        <label><input type="radio" name="reihe" value="ablaeufe"> Abläufe (20)</label>
+        <label><input type="radio" name="reihe" value="draht"> Drahtgitter (50)</label>
+        <label><input type="radio" name="reihe" value="luft"> Luftkämpfe (50)</label>
+        <label><input type="radio" name="reihe" value="arena"> Roboterkämpfe (50)</label>
+      </fieldset>
+    </header>
+    <section class="reel-stage" aria-label="Ablauf-Demo">
+      <div id="stage"></div>
+      <p class="reel-count" id="count" aria-hidden="true"></p>
+    </section>
+    <h2 id="title"></h2>
+    <p id="text"></p>
+    <p class="reel-live" id="live" role="status"></p>
+    <div class="reel-controls" role="group" aria-label="Wiedergabe">
+      <button type="button" id="prev">Zurück</button>
+      <button type="button" id="toggle" aria-pressed="false">Pause</button>
+      <button type="button" id="next">Weiter</button>
+      <button type="button" id="shuffle">Neu mischen</button>
+    </div>
+    <noscript><p>Für die Demos wird JavaScript benötigt.</p></noscript>
+  </main>
+</body>
+</html>

@@ -1,3 +1,6 @@
+import { ABLAUF_SCENES } from "./showbox-ablaeufe.mjs";
+import { DRAHT_SCENES } from "./showbox-drahtgitter.mjs";
+import { GEFECHT_SCENES } from "./showbox-gefechte.mjs";
 const APPS = new Set(["kirabridge", "threaddesk", "4allpass", "tollgate", "agent-authority", "kiros"]);
 const SIDES = new Set(["links", "rechts"]);
 const ID = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
@@ -9,7 +12,7 @@ const MAX_MEDIA_BYTES = 20 * MIB;
 const MAX_PACKAGE_BYTES = 40 * MIB;
 const MAX_DURATION_MS = 600_000;
 const DEMO_DURATION_MS = 6000;
-const DEMO_STYLES = new Set(["comic", "partikel", "lichtspur"]);
+const DEMO_STYLES = new Set(["comic", "partikel", "lichtspur", ...Object.keys(ABLAUF_SCENES), ...Object.keys(DRAHT_SCENES), ...Object.keys(GEFECHT_SCENES)]);
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 const MESSAGES = {
   de: {
