@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "product": "kams",
+  "locale": "de",
+  "version": 1,
+  "shows": [
+    {
+      "id": "praxis",
+      "version": 1,
+      "title": "Probe",
+      "pairs": [
+        [
+          "Was prüfe ich vor der ersten Szene?",
+          "Vergleiche die Reihenfolge deiner Songs und Szenen mit dem Ablaufplan. Halte die ursprüngliche Show als Sicherung bereit."
+        ]
+      ]
+    }
+  ]
+}

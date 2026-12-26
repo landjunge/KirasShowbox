@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "product": "kiros",
+  "locale": "de",
+  "version": 1,
+  "shows": [
+    {
+      "id": "praxis",
+      "version": 1,
+      "title": "Zweite Meinung",
+      "pairs": [
+        [
+          "Wie organisiere ich eine unabhängige Prüfung?",
+          "Gib der zweiten Sitzung die genaue Fassung und die Prüffrage. Lass nur die erste Sitzung Änderungen vornehmen."
+        ]
+      ]
+    }
+  ]
+}

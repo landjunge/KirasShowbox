@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "product": "tollgate",
+  "locale": "de",
+  "version": 1,
+  "shows": [
+    {
+      "id": "praxis",
+      "version": 1,
+      "title": "Datenstand",
+      "pairs": [
+        [
+          "Wie aktuell ist der Vergleich?",
+          "Prüfe den Anbieter und den angezeigten Stand. Verwende Jetzt abgleichen nur, wenn du den Abruf auslösen möchtest."
+        ]
+      ]
+    }
+  ]
+}
