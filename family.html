@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Showbox Family-Programm</title>
+  <link rel="stylesheet" href="showbox-family.css">
+  <style>body{margin:0;padding:12px;max-width:340px;color-scheme:light dark}</style>
+</head>
+<body>
+  <main id="host"></main>
+  <script type="module">
+    import { mountFamilyShowbox } from "./showbox-family.mjs";
+    const app = new URLSearchParams(location.search).get("app");
+    const APPS = ["kirabridge", "threaddesk", "4allpass", "tollgate", "agent-authority", "kiros"];
+    mountFamilyShowbox(document.getElementById("host"), { app: APPS.includes(app) ? app : "kirabridge" });
+  </script>
+</body>
+</html>
