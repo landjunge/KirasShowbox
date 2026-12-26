@@ -1,0 +1,11 @@
+.family-identity {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
+.family-identity .family-version {
+  font: 400 11px/14px system-ui, sans-serif;
+  color: color-mix(in srgb, currentColor 77%, transparent);
+  white-space: nowrap;
+}
