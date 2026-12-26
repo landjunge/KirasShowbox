@@ -66,4 +66,7 @@ test("Aktivhilfe trifft Teilnamen, aber nichts Beliebiges", () => {
   assert.equal(findHelp(entries, ["Suche"]), entries[0]);
   assert.equal(findHelp(entries, [null, "en"]), entries[1]);
   assert.equal(findHelp(entries, ["Speichern", ""]), null);
+  const extra = [{ name: "Neu → Anlegen" }, { name: "Whiteboard öffnen / schließen", knoepfe: ["Whiteboard schließen"] }];
+  assert.equal(findHelp(extra, ["Neu n", "Neu"]), extra[0]);
+  assert.equal(findHelp(extra, ["Whiteboard schließen"]), extra[1]);
 });
