@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "product": "kirabridge",
+  "locale": "de",
+  "version": 1,
+  "shows": [{
+    "id": "echo",
+    "version": 1,
+    "title": "Echo",
+    "pairs": [
+      ["Hat das wirklich geklappt?", "Eine angenommene Anfrage ist der Anfang. Prüfe danach das sichtbare Ergebnis in der Ziel-App."],
+      ["Was, wenn die Antwort fehlt?", "Sieh zuerst im Aktivitätsprotokoll nach. So vermeidest du, dass derselbe Auftrag zweimal läuft."]
+    ]
+  }]
+}
