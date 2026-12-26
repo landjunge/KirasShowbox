@@ -1,19 +1,30 @@
 <!doctype html>
 <html lang="de">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Showbox Family-Programm</title>
-  <link rel="stylesheet" href="showbox-family.css">
-  <style>body{font-family:system-ui,sans-serif;margin:0;padding:12px;max-width:340px;color-scheme:light dark}</style>
-</head>
-<body>
-  <main id="host"></main>
-  <script type="module">
-    import { mountFamilyShowbox } from "./showbox-family.mjs";
-    const app = new URLSearchParams(location.search).get("app");
-    const APPS = ["kirabridge", "threaddesk", "4allpass", "tollgate", "agent-authority", "kiros"];
-    mountFamilyShowbox(document.getElementById("host"), { app: APPS.includes(app) ? app : "kirabridge" });
-  </script>
-</body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family · Kiras Showbox</title>
+<link rel="stylesheet" href="showbox-family.css">
+<style>
+body{color-scheme:dark;background:#0a1019;color:#d9e8ef;font:14px system-ui;margin:5vh auto;padding:0 16px;max-width:780px}
+header,main{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{margin-bottom:20px;align-items:center}select{font:inherit;padding:8px}article{flex:1;min-width:155px}
+.sf-button{border-color:#495263}.sf-tab[aria-selected=true]{background:#e2f5fc;color:#051420}
+</style>
+<header><strong>KIRAS SHOWBOX　/　FAMILY</strong><select aria-label="Kapitel"></select></header>
+<main><article id="links"></article><article id="rechts"></article></main>
+<script type="module">
+import {mountFamilyShowbox} from "./showbox-family.mjs";
+const apps = ["kirabridge","threaddesk","kiros","tollgate","4allpass","agent-authority","blockdesign","kams","kirasshowbox"];
+const requested = new URLSearchParams(location.search).get("app");
+const app = apps.includes(requested) ? requested : apps[0];
+const list = document.querySelector("select");
+apps.forEach((id,i)=>list.add(new Option(["KiraBridge","ThreadDesk","KirOS","TollGate","4AllPass","Agent Authority","BlockDesign","Kira Audio MIDI Studio","KirasShowbox"][i],id,false,id===app)));
+list.onchange = ()=>location.search="?app="+list.value;
+if (apps.indexOf(app)<6) {
+  for (const host of document.querySelectorAll("article")) mountFamilyShowbox(host,{app,side:host.id});
+} else {
+  const {mountPair} = await import("./family-story.mjs");
+  mountPair(document.querySelector("main"),app);
+}
+</script>
 </html>

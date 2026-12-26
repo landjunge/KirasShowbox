@@ -37,9 +37,10 @@ Den Webplayer und das lokale Beispiel kannst du separat ausprobieren. Die Einbin
 Starte im Verzeichnis dieses Repositories einen lokalen Webserver.
 
 ```sh
-python3 -m http.server 8000 --bind 127.0.0.1
+python3 story_host.py
 ```
 
+- [Family-Story](http://127.0.0.1:8000/family.html) mit neun Kapiteln und synchroner Wiedergabe. [Inhalte, Tests und Freigabe](docs/FAMILY-STORY.md).
 - [Showbox-Market](http://127.0.0.1:8000/) mit Vorschau und Kampagnen-Download.
 - [Lokales Beispiel](http://127.0.0.1:8000/embed.html?slot=kirabridge-links&source=example)
   mit Projekt und Medien aus `example/`.
