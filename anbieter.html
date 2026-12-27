@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Showbox: 20 Demos zu KI-Anbietern</title>
+  <link rel="stylesheet" href="showbox.css">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="anbieter.css">
+  <script type="module" src="anbieter.mjs"></script>
+  <link rel="stylesheet" href="./family-header.css">
+  <script type="module" src="./family-header.mjs"></script>
+</head>
+<body>
+  <header class="market-header">
+    <a class="wordmark" href="./">Kira Showbox</a>
+    <nav class="help-nav" aria-label="Showbox">
+      <a href="./">Market</a>
+      <a href="hilfe.html">Hilfe</a>
+      <a href="anbieter.html" aria-current="page">Anbieter</a>
+    </nav>
+  </header>
+  <main class="providers">
+    <h1>20 Demos zu KI-Anbietern <small id="count"></small></h1>
+    <p class="providers-lead">Jede Demo zeigt ein Zeichen in drei Ebenen: Gitter, Zeichen und Glanz. Alles ist eigene Strichgrafik, läuft offline und ohne Netzwerk.</p>
+    <p class="providers-note"><strong>Hinweis:</strong> Das sind vereinfachte Nachzeichnungen, keine offiziellen Logos. Die Anbieter sind weder beteiligt noch verbunden. Namen und Zeichen gehören ihren Inhabern.</p>
+    <p id="motion" class="providers-note" hidden>Reduzierte Bewegung ist aktiv. Die Zeichen stehen still. „Neu abspielen“ startet eine einzelne Demo.</p>
+    <div class="providers-grid" id="grid"></div>
+  </main>
+</body>
+</html>

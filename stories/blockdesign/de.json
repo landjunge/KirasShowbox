@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "product": "blockdesign",
+  "locale": "de",
+  "version": 1,
+  "shows": [
+    {
+      "id": "praxis",
+      "version": 1,
+      "title": "Referenz",
+      "pairs": [
+        [
+          "Womit vergleiche ich meinen Entwurf?",
+          "Ordne eine PNG-Referenz zu. Prüfe zuerst die großen Flächen, danach einzelne Abstände."
+        ]
+      ]
+    }
+  ]
+}

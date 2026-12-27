@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "product": "4allpass",
+  "locale": "de",
+  "version": 1,
+  "shows": [
+    {
+      "id": "praxis",
+      "version": 1,
+      "title": "Zugang schützen",
+      "pairs": [
+        [
+          "Was muss vor der Weitergabe aus einem Beispiel verschwinden?",
+          "Entferne echte Passwörter, Schlüssel und private Kontodaten. Nutze erfundene Beispiele."
+        ]
+      ]
+    }
+  ]
+}

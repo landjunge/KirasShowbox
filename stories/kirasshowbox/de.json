@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "product": "kirasshowbox",
+  "locale": "de",
+  "version": 1,
+  "shows": [
+    {
+      "id": "praxis",
+      "version": 1,
+      "title": "Vorschau",
+      "pairs": [
+        [
+          "Wie teste ich eine Szene vor der Einbettung?",
+          "Wähle die Kampagne im Katalog und öffne die Vorschau. Prüfe die Zielgröße und die Lesbarkeit der Texte."
+        ]
+      ]
+    }
+  ]
+}

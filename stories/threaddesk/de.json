@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "product": "threaddesk",
+  "locale": "de",
+  "version": 1,
+  "shows": [
+    {
+      "id": "praxis",
+      "version": 1,
+      "title": "Übergabe",
+      "pairs": [
+        [
+          "Wie findet mein Team den Anschluss?",
+          "Hänge an den Thread an, welcher Schritt geprüft ist, welcher Beleg dazugehört und wer als Nächstes übernimmt."
+        ]
+      ]
+    }
+  ]
+}

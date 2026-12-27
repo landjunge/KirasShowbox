@@ -1,6 +1,6 @@
-// 20 kurze Ablauf-Demos im Stil alter 64k-Intros. Kein Ton, keine Bilddateien, keine Logos:
+// 23 kurze Ablauf-Demos im Stil alter 64k-Intros. Kein Ton, keine Bilddateien, keine Logos:
 // Anbieter und Produkte erscheinen nur als Text. Jede Szene besteht aus drei Schichten:
-//   hinten  – langsame Gitterstruktur, für jede der 20 Demos eine andere (Gitterboden, Netz, Waben, Globus, ...)
+//   hinten  – langsame Gitterstruktur, 20 verschiedene (Gitterboden, Netz, Waben, Globus, ...)
 //   mitte   – der konkrete Ablauf: Stationen, ein Datenpaket, Ergebnis
 //   vorn    – schnelle Rasterbalken, Sinus-Scroller und Scanlines
 // Gezeichnet wird mit demselben Vertrag wie die vorhandenen Szenen: draw(ctx, time 0..1) auf 512x512.
@@ -24,13 +24,16 @@ const RAW = [
   ['ap-import', '4AllPass', 'Browser-Import', 'Du wählst aus, was aus dem Browser kommt, prüfst es und übernimmst es in den Tresor.', ['Browser', 'Prüfen', 'Tresor'], 'ok', 8, 140],
   ['ap-autofill', '4AllPass', 'Autofill nach Wahl', 'Mit eingerichteter Erweiterung trägst du gespeicherte Zugangsdaten gezielt ein.', ['Tresor', 'Eintrag', 'Anmeldung'], 'ok', 9, 190],
   ['ap-backup', '4AllPass', 'Backup und Wiederherstellung', 'Das verschlüsselte Backup und das Wiederherstellungsmaterial werden getrennt aufbewahrt.', ['Tresor', 'Backup', 'Wiederherstellung'], 'ok', 10, 260],
-  ['ap-zugriff', '4AllPass', 'Zugriff erlauben', 'Eine Anfrage wartet, bis du sie bewusst erlaubst oder ablehnst.', ['Anfrage', 'Prüfen', 'Erlauben'], 'ok', 11, 100],
+  ['ap-zugriff', '4AllPass', 'Programmzugriff gesperrt', 'Programme kommen noch nicht an den Tresor. Auch nach „Erlauben“ wird die Anfrage abgewiesen.', ['Anfrage', 'Erlaubt', 'Gesperrt'], 'stop', 11, 100],
   ['tg-limit', 'TollGate', 'Limit prüfen', 'Jeder Aufruf über das Gateway wird gegen das Limit geprüft und erlaubt oder gestoppt.', ['Aufruf', 'Limit', 'Erlaubt'], 'ok', 12, 170],
   ['tg-schleife', 'TollGate', 'Tool-Schleife stoppen', 'Wiederholt ein Agent denselben Tool-Aufruf, stoppt TollGate die Schleife.', ['Aufruf', 'Wiederholt', 'Wiederholt', 'Stopp'], 'stop', 13, 350],
   ['tg-failover', 'TollGate', 'Anbieter fällt aus', 'Fällt ein Anbieter aus, wählt Route anhand der Gesundheitsdaten den nächsten.', ['Anbieter A', 'Ausfall', 'Anbieter B'], 'ok', 14, 30],
   ['tg-prove', 'TollGate', 'Ausfall simulieren', 'Prove spielt einen Ausfall durch und zeigt, wie die Erholung verläuft.', ['Simulation', 'Ausfall', 'Erholung'], 'ok', 15, 310],
   ['aa-bericht', 'Agent Authority', 'Beobachtung zum Bericht', 'Ausgewählte lokale Beobachtungen werden gelesen und als Bericht ausgegeben.', ['Beobachtung', 'Lesen', 'Bericht'], 'ok', 16, 210],
   ['aa-beleg', 'Agent Authority', 'Warnung mit Beleg', 'Eine Warnung verweist auf ihre Belege, damit du sie selbst prüfen kannst.', ['Warnung', 'Beleg', 'Prüfung'], 'ok', 17, 340],
+  ['ko-team', 'KirOS', 'Team zusammenstellen', 'Ein Team bekommt einen Namen und Mitglieder mit Rolle. Danach steht es im Teammenü.', ['Name', 'Mitglieder', 'Team'], 'ok', 1, 60],
+  ['ko-sitzung', 'KirOS', 'Sitzung starten', 'Ein Teammitglied startet seine eigene CLI-Sitzung in einem Terminal.', ['Mitglied', 'Sitzung', 'Terminal'], 'ok', 5, 230],
+  ['ko-terminals', 'KirOS', 'Terminals anordnen', 'Mehrere Terminals stehen im Raster. Eines lässt sich groß zeigen oder auskoppeln.', ['Raster', 'Maximieren', 'Auskoppeln'], 'ok', 14, 110],
   ['family', 'Family', 'Die Familie im Kreis', 'ThreadDesk merkt, KiraBridge arbeitet, TollGate begrenzt, 4AllPass schützt.', ['ThreadDesk', 'KiraBridge', 'TollGate', '4AllPass'], 'ok', 18, 80],
   ['showbox', 'Showbox', 'Vom Paket zum Player', 'Ein Paket mit Prüfsumme wird geprüft und im Webplayer abgespielt.', ['Paket', 'Prüfsumme', 'Player'], 'ok', 19, 240],
 ];

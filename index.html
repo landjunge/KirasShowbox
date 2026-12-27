@@ -9,15 +9,21 @@
   <link rel="stylesheet" href="showbox.css">
   <link rel="stylesheet" href="site.css">
   <script type="module" src="market.mjs"></script>
+<link rel="stylesheet" href="./showbox-family.css">
 </head>
 <body>
   <header class="market-header">
     <a class="wordmark" href="./">Kira Showbox</a>
-    <a href="README.md">Selbst hosten</a>
+    <nav class="help-nav" aria-label="Showbox">
+      <a href="anbieter.html">Anbieter</a>
+      <a href="hilfe.html">Hilfe</a>
+      <a href="README.md">Selbst hosten</a>
+    </nav>
   </header>
   <main class="market">
     <h1>Showbox Market</h1>
     <p class="market-subtitle">Kostenlose animierte Szenen für deine Webseite.</p>
+    <details class="fs-intro" data-story="kirasshowbox"><summary>Family · Einführung</summary><div></div></details>
     <div class="market-layout">
       <nav class="market-catalog" aria-label="Kampagnen" id="catalog"></nav>
       <article class="market-preview" aria-labelledby="selected-name">
@@ -44,5 +50,6 @@
       </article>
     </div>
   </main>
+<script type="module" src="./family-story.mjs"></script>
 </body>
 </html>

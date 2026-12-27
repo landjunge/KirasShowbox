@@ -4,9 +4,9 @@ import test from "node:test";
 import { ABLAEUFE, ABLAUF_SCENES, mischen } from "../showbox-ablaeufe.mjs";
 import { validateProject } from "../showbox.mjs";
 
-test("there are 20 flows with unique ids, a scene each and short plain texts", () => {
-  assert.equal(ABLAEUFE.length, 20);
-  assert.equal(new Set(ABLAEUFE.map(flow => flow.id)).size, 20);
+test("there are 23 flows with unique ids, a scene each and short plain texts", () => {
+  assert.equal(ABLAEUFE.length, 23);
+  assert.equal(new Set(ABLAEUFE.map(flow => flow.id)).size, 23);
   for (const flow of ABLAEUFE) {
     assert.equal(typeof ABLAUF_SCENES[flow.stil].draw, "function");
     assert.ok([2, 3, 4].includes(flow.stationen.length));

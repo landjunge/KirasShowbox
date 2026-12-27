@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "product": "agent-authority",
+  "locale": "de",
+  "version": 1,
+  "shows": [
+    {
+      "id": "praxis",
+      "version": 1,
+      "title": "Spurensuche",
+      "pairs": [
+        [
+          "Wie komme ich in einer großen Kette zurück zur Übersicht?",
+          "Nutze Einpassen mit der Taste 0. Suche den Agenten erneut und prüfe seine direkten Verbindungen."
+        ]
+      ]
+    }
+  ]
+}

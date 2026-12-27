@@ -1,0 +1,43 @@
+.providers { width: min(100% - 2rem, 70rem); margin: 0 auto; padding: clamp(2rem, 5vw, 3.5rem) 0; }
+.providers h1 small { font-size: .45em; color: var(--muted); letter-spacing: 0; margin-left: .5rem; }
+.providers-lead { color: var(--muted); margin: -.55rem 0 .75rem; max-width: 42rem; }
+.providers-note { color: var(--muted); font-size: .9rem; max-width: 42rem; }
+.providers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: .9rem; margin-top: 1.25rem; }
+
+.tile { display: grid; gap: .3rem; padding: .7rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--surface); --c: hsl(var(--hue) 80% 72%); }
+.tile h2 { margin: .2rem 0 0; font-size: 1rem; }
+.tile p { margin: 0; color: var(--muted); font-size: .85rem; }
+.tile button {
+  justify-self: start; min-height: 2.75rem; padding: .3rem .8rem; color: inherit; font: inherit; cursor: pointer;
+  border: 1px solid var(--line); border-radius: .4rem; background: var(--background);
+}
+.tile-stage { aspect-ratio: 1; border-radius: .4rem; background: #0e0e14; overflow: hidden; }
+.tile svg { display: block; width: 100%; height: 100%; }
+
+.layer-back line { stroke: var(--c); stroke-opacity: .12; stroke-width: .4; }
+.layer-mark * { fill: none; stroke: var(--c); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.layer-gloss rect { fill: var(--c); opacity: 0; }
+.layer-mark { transform-box: view-box; transform-origin: 50% 50%; }
+
+/* Ohne Abspielen steht das Zeichen vollständig da. */
+.layer-mark * { stroke-dasharray: 1 2; stroke-dashoffset: 0; }
+
+.tile.is-playing .layer-mark * { animation: zeichnen 1.6s ease-out both; }
+.tile.is-playing .layer-gloss rect { animation: glanz 6s ease-in-out 1.6s infinite; }
+.tile.effect-pulsieren.is-playing .layer-mark { animation: pulsieren 2s ease-in-out infinite; }
+.tile.effect-kreisen.is-playing .layer-mark { animation: kreisen 6s linear infinite; }
+.tile.effect-drehen.is-playing .layer-mark { animation: drehen 4s ease-in-out infinite alternate; }
+.tile.effect-schweben.is-playing .layer-mark { animation: schweben 3s ease-in-out infinite; }
+.tile.effect-abtasten.is-playing .layer-gloss rect { animation: abtasten 2.2s linear infinite; }
+
+@keyframes zeichnen { from { stroke-dashoffset: 1.1; } to { stroke-dashoffset: 0; } }
+@keyframes pulsieren { 50% { transform: scale(1.1); } }
+@keyframes kreisen { to { transform: rotate(360deg); } }
+@keyframes drehen { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
+@keyframes schweben { 50% { transform: translateY(-5px); } }
+@keyframes glanz { 0%, 70% { transform: translateX(0); opacity: 0; } 75% { opacity: .25; } 100% { transform: translateX(180px); opacity: 0; } }
+@keyframes abtasten { 0% { transform: translateX(0); opacity: .35; } 100% { transform: translateX(180px); opacity: .35; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tile.is-playing .layer-mark, .tile.is-playing .layer-mark *, .tile.is-playing .layer-gloss rect { animation-duration: 1ms; animation-iteration-count: 1; }
+}

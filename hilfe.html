@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Showbox Hilfe: Bedienelemente der KiraBridge Family</title>
+  <link rel="stylesheet" href="showbox.css">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="hilfe.css">
+  <script type="module" src="hilfe.mjs"></script>
+  <link rel="stylesheet" href="./family-header.css">
+  <script type="module" src="./family-header.mjs"></script>
+</head>
+<body>
+  <header class="market-header">
+    <a class="wordmark" href="./">Kira Showbox</a>
+    <nav class="help-nav" aria-label="Showbox">
+      <a href="./">Market</a>
+      <a href="programm.html">Programm</a>
+      <a href="hilfe.html" aria-current="page">Hilfe</a>
+    </nav>
+  </header>
+  <main class="help">
+    <h1>Hilfe zu jeder App</h1>
+    <p class="help-lead">Wähle eine App. Jedes Bedienelement erklärt Zweck, Bedienung und sichtbares Ergebnis und trägt eine ehrliche Statusmarke.</p>
+    <div class="help-tabs" role="tablist" aria-label="App wählen" id="app-tabs"></div>
+    <section class="help-panel" id="panel" role="tabpanel" aria-live="polite">
+      <p id="loading">Hilfe wird geladen …</p>
+    </section>
+  </main>
+</body>
+</html>
